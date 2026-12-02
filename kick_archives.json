@@ -3060,7 +3060,7 @@
     "url": "https://kick.com/mokoutoaruotoko/videos/01a19a30-e4d0-72e3-8f08-576c6eefea53",
     "duration": 14781000,
     "video_length": "04:06:21",
-    "available": true,
+    "available": false,
     "thumbnail": "https://web.kick.com/api/v1/channels/56495977/thumbnail.jpeg?height=720",
     "number_of_comments": 33986
   },

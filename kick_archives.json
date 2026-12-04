@@ -3349,5 +3349,17 @@
     "available": true,
     "thumbnail": "https://web.kick.com/api/v1/channels/56495977/thumbnail.jpeg?height=720",
     "number_of_comments": 34454
+  },
+  {
+    "id": 141891726,
+    "video_id": 137589475,
+    "uuid": "1b562748-e8a8-4007-85a5-cd88d8c09e50",
+    "title": "雑談",
+    "start_time": "2026-12-04T13:29:41+00:00",
+    "url": "https://kick.com/mokoutoaruotoko/videos/01a2413f-0d88-7bdf-a64c-50e2ab47fbb2",
+    "duration": 8688000,
+    "video_length": "02:24:48",
+    "available": true,
+    "thumbnail": "https://web.kick.com/api/v1/channels/56495977/thumbnail.jpeg?height=720"
   }
 ]

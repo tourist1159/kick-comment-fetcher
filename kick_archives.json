@@ -3112,7 +3112,7 @@
     "url": "https://kick.com/mokoutoaruotoko/videos/01a1b68f-3cf8-71df-8844-93550f69a6ed",
     "duration": 13890000,
     "video_length": "03:51:30",
-    "available": true,
+    "available": false,
     "thumbnail": "https://web.kick.com/api/v1/channels/56495977/thumbnail.jpeg?height=720",
     "number_of_comments": 37888
   },

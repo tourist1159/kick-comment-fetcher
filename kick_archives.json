@@ -3414,5 +3414,17 @@
     "available": true,
     "thumbnail": "https://web.kick.com/api/v1/channels/56495977/thumbnail.jpeg?height=720",
     "number_of_comments": 19215
+  },
+  {
+    "id": 143549915,
+    "video_id": 139247583,
+    "uuid": "01a26f01-fcf8-7608-8b3f-e4f461d4790b",
+    "title": "みんなでアマンガス",
+    "start_time": "2026-12-13T10:45:31+00:00",
+    "url": "https://kick.com/mokoutoaruotoko/videos/01a26f01-fcf8-7608-8b3f-e4f461d4790b",
+    "duration": 18693000,
+    "video_length": "05:11:33",
+    "available": true,
+    "thumbnail": "https://web.kick.com/api/v1/channels/56495977/thumbnail.jpeg?height=720"
   }
 ]

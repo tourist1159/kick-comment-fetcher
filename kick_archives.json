@@ -3438,6 +3438,7 @@
     "duration": 16963000,
     "video_length": "04:42:43",
     "available": true,
-    "thumbnail": "https://web.kick.com/api/v1/channels/56495977/thumbnail.jpeg?height=720"
+    "thumbnail": "https://web.kick.com/api/v1/channels/56495977/thumbnail.jpeg?height=720",
+    "number_of_comments": 25204
   }
 ]

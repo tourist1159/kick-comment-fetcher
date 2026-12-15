@@ -3453,5 +3453,17 @@
     "available": true,
     "thumbnail": "https://web.kick.com/api/v1/channels/56495977/thumbnail.jpeg?height=720",
     "number_of_comments": 41160
+  },
+  {
+    "id": 143890269,
+    "video_id": 139587908,
+    "uuid": "01a278ba-f8a8-7727-9571-e1788645773d",
+    "title": "最後の餃子",
+    "start_time": "2026-12-15T08:04:09+00:00",
+    "url": "https://kick.com/mokoutoaruotoko/videos/01a278ba-f8a8-7727-9571-e1788645773d",
+    "duration": 14954000,
+    "video_length": "04:09:14",
+    "available": true,
+    "thumbnail": "https://web.kick.com/api/v1/channels/56495977/thumbnail.jpeg?height=720"
   }
 ]

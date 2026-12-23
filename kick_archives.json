@@ -3268,7 +3268,7 @@
     "url": "https://kick.com/mokoutoaruotoko/videos/01a2069c-f398-76fa-8e8e-8cb828d3b444",
     "duration": 13780000,
     "video_length": "03:49:40",
-    "available": true,
+    "available": false,
     "thumbnail": "https://web.kick.com/api/v1/channels/56495977/thumbnail.jpeg?height=720",
     "number_of_comments": 54412
   },
@@ -3518,5 +3518,17 @@
     "available": true,
     "thumbnail": "https://web.kick.com/api/v1/channels/56495977/thumbnail.jpeg?height=720",
     "number_of_comments": 36893
+  },
+  {
+    "id": 145227056,
+    "video_id": 140924560,
+    "uuid": "01a2a052-a320-796d-88ba-fa672258e07a",
+    "title": "あ",
+    "start_time": "2026-12-23T00:35:00+00:00",
+    "url": "https://kick.com/mokoutoaruotoko/videos/01a2a052-a320-796d-88ba-fa672258e07a",
+    "duration": 14646000,
+    "video_length": "04:04:06",
+    "available": true,
+    "thumbnail": "https://web.kick.com/api/v1/channels/56495977/thumbnail.jpeg?height=720"
   }
 ]

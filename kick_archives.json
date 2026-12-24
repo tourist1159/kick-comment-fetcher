@@ -3557,5 +3557,17 @@
     "available": true,
     "thumbnail": "https://web.kick.com/api/v1/channels/56495977/thumbnail.jpeg?height=720",
     "number_of_comments": 41671
+  },
+  {
+    "id": 145468870,
+    "video_id": 141166352,
+    "uuid": "01a2a840-d598-7dc1-a058-055549df1dd5",
+    "title": "すいません、24日25日は体調不良で配信できそうにありません。",
+    "start_time": "2026-12-24T13:32:31+00:00",
+    "url": "https://kick.com/mokoutoaruotoko/videos/01a2a840-d598-7dc1-a058-055549df1dd5",
+    "duration": 10137000,
+    "video_length": "02:48:57",
+    "available": true,
+    "thumbnail": "https://web.kick.com/api/v1/channels/56495977/thumbnail.jpeg?height=720"
   }
 ]

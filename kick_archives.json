@@ -3583,5 +3583,17 @@
     "available": true,
     "thumbnail": "https://web.kick.com/api/v1/channels/56495977/thumbnail.jpeg?height=720",
     "number_of_comments": 47786
+  },
+  {
+    "id": 145775972,
+    "video_id": 141473446,
+    "uuid": "01a2b280-ef20-764c-8c4f-6580e774676a",
+    "title": "失望",
+    "start_time": "2026-12-26T13:18:44+00:00",
+    "url": "https://kick.com/mokoutoaruotoko/videos/01a2b280-ef20-764c-8c4f-6580e774676a",
+    "duration": 4279000,
+    "video_length": "01:11:19",
+    "available": true,
+    "thumbnail": "https://web.kick.com/api/v1/channels/56495977/thumbnail.jpeg?height=720"
   }
 ]

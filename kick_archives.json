@@ -3596,5 +3596,17 @@
     "available": true,
     "thumbnail": "https://web.kick.com/api/v1/channels/56495977/thumbnail.jpeg?height=720",
     "number_of_comments": 29862
+  },
+  {
+    "id": 145791395,
+    "video_id": 141488869,
+    "uuid": "01a2b2f8-9408-7386-868a-6b249dd0efdc",
+    "title": "疲れました",
+    "start_time": "2026-12-26T15:29:25+00:00",
+    "url": "https://kick.com/mokoutoaruotoko/videos/01a2b2f8-9408-7386-868a-6b249dd0efdc",
+    "duration": 5939000,
+    "video_length": "01:38:59",
+    "available": true,
+    "thumbnail": "https://web.kick.com/api/v1/channels/56495977/thumbnail.jpeg?height=720"
   }
 ]

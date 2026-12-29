@@ -3622,5 +3622,17 @@
     "available": true,
     "thumbnail": "https://web.kick.com/api/v1/channels/56495977/thumbnail.jpeg?height=720",
     "number_of_comments": 37281
+  },
+  {
+    "id": 146292904,
+    "video_id": 141990354,
+    "uuid": "01a2c1dc-0680-7747-a23a-eba0f6f3b316",
+    "title": "逆鱗",
+    "start_time": "2026-12-29T12:52:32+00:00",
+    "url": "https://kick.com/mokoutoaruotoko/videos/01a2c1dc-0680-7747-a23a-eba0f6f3b316",
+    "duration": 10665000,
+    "video_length": "02:57:45",
+    "available": true,
+    "thumbnail": "https://web.kick.com/api/v1/channels/56495977/thumbnail.jpeg?height=720"
   }
 ]

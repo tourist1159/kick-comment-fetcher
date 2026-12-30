@@ -58,6 +58,14 @@ def format_duration(ms):
 V7_ID_RE = re.compile(r'"id":"([0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})"')
 START_TIME_RE = re.compile(r'"start_time":"([^"]+)"')
 
+# === サムネイル ===
+# レガシーAPI(API_URL)の thumbnail.src は、2026-11-26 頃から全動画で同じ
+# /channels/<id>/thumbnail.jpeg (チャンネルの最新画像) を返すようになった。これを保存すると
+# 全アーカイブが最新配信の画像になるため使わない。動画ごとのサムネは一覧ページの
+# SSRデータにだけある。URLの cwt は署名で、外すと 401 になるため丸ごと保存する。
+VIDEO_THUMB_RE = re.compile(r'"src":"(https://web\.kick\.com/api/v1/videos/([0-9a-f-]{36})/thumbnails/[^"]+)"')
+CHANNEL_THUMB_RE = re.compile(r"/api/v1/channels/\d+/thumbnail\.")
+
 
 def to_epoch(dt_str):
     """ISO文字列を epoch 秒(int)に変換。失敗時は None。"""
@@ -75,10 +83,13 @@ def to_epoch(dt_str):
         return None
 
 
-def fetch_v7_map():
-    """動画一覧ページから {start_time(epoch秒): v7 uuid} を取得する。
+def fetch_page_maps():
+    """動画一覧ページから2つの対応表を取得する。
 
-    取得や解析に失敗した場合は空 dict を返す。呼び出し側は従来通り v4 uuid を使うため、
+    - {start_time(epoch秒): v7 uuid}
+    - {v7 uuid: サムネイルURL}
+
+    取得や解析に失敗した場合は空 dict の組を返す。呼び出し側は従来通り v4 uuid を使うため、
     (リンクは直らないが) 収集処理自体は止まらない。
     """
     headers = {
@@ -97,7 +108,7 @@ def fetch_v7_map():
             html = res.read().decode("utf-8", "replace")
     except Exception as e:
         print(f"v7対応表の取得に失敗（従来のuuidを使用）: {e}")
-        return {}
+        return {}, {}
 
     # RSCペイロード内のJSONはエスケープされて埋め込まれている
     text = html.replace('\\"', '"')
@@ -112,8 +123,11 @@ def fetch_v7_map():
         if key is not None:
             v7_map.setdefault(key, m.group(1))
 
-    print(f"v7 uuid 対応表: {len(v7_map)} 件取得")
-    return v7_map
+    # URL自体に動画の v7 uuid が入っているので、位置関係に頼らず対応付けられる
+    thumb_map = {m.group(2): m.group(1).replace("\\u0026", "&") for m in VIDEO_THUMB_RE.finditer(text)}
+
+    print(f"v7 uuid 対応表: {len(v7_map)} 件取得 / サムネイル: {len(thumb_map)} 件取得")
+    return v7_map, thumb_map
 
 
 def resolve_uuid(v7_map, start_time_iso, fallback=None):
@@ -151,21 +165,23 @@ def backfill_urls(archives, v7_map):
     return fixed
 
 
-def backfill_thumbnails(archives, remote_archives):
-    """既存エントリにサムネイルURLを補完する。
+def backfill_thumbnails(archives, v7_map, thumb_map):
+    """各エントリのサムネイルを、一覧ページから取った動画ごとのURLに揃える。
 
-    削除された動画はAPI一覧に出ないためサムネも取得できない。
-    その場合は補完せず、まとめサイト側でプレースホルダー表示のままになる。
+    一覧に無い(削除済みの)動画は取得できないので既存の値を残す。ただしチャンネル共通の
+    画像が入っているものは別の配信の画像なので、消してプレースホルダー表示に戻す。
     """
-    thumbs = {r["id"]: r["thumbnail"] for r in remote_archives if r.get("thumbnail")}
     fixed = 0
     for a in archives:
-        t = thumbs.get(a.get("id"))
-        if t and a.get("thumbnail") != t:
-            a["thumbnail"] = t
+        old = a.get("thumbnail")
+        new = thumb_map.get(resolve_uuid(v7_map, a.get("start_time")))
+        if not new:
+            new = None if old and CHANNEL_THUMB_RE.search(old) else old
+        if new != old:
+            a["thumbnail"] = new
             fixed += 1
     if fixed:
-        print(f"🖼️ サムネイルを補完: {fixed} 件")
+        print(f"🖼️ サムネイルを更新: {fixed} 件")
     return fixed
 
 
@@ -247,7 +263,7 @@ def fetch_archives(v7_map=None, max_retries=3):
                         "duration": v.get("duration"),
                         "video_length": format_duration(v.get("duration")),
                         "available": True,  # 一覧に載っている = 視聴可能
-                        "thumbnail": (v.get("thumbnail") or {}).get("src"),
+                        "thumbnail": None,  # backfill_thumbnails で埋める
                     })
                 return formatted
 
@@ -283,7 +299,7 @@ def main():
         print("Fetching archive list...")
         local_archives = load_local_archives()
         known_ids = {a["id"] for a in local_archives}
-        v7_map = fetch_v7_map()
+        v7_map, thumb_map = fetch_page_maps()
         remote_archives = fetch_archives(v7_map)
 
         new_archives = [a for a in remote_archives if a["id"] not in known_ids]
@@ -297,7 +313,7 @@ def main():
 
         touched = backfill_urls(local_archives, v7_map)
         touched += mark_availability(local_archives, v7_map)
-        touched += backfill_thumbnails(local_archives, remote_archives)
+        touched += backfill_thumbnails(local_archives, v7_map, thumb_map)
 
         if new_archives or touched:
             update_archive_data(local_archives)

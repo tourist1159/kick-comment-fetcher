@@ -3648,5 +3648,17 @@
     "available": true,
     "thumbnail": "https://web.kick.com/api/v1/videos/01a2c50a-d070-7f09-80e3-5e7a2dd17a6e/thumbnails/7190000.jpeg?cwt=0oRDoQEmoQRYGnRodW1ibmFpbC1jYXQtcHJvZHVjdGlvbi0xWImlAWhraWNrLnZvZANna2ljay5ndwYaazS2MBkBOKMBoQBsd2ViLmtpY2suY29tBaEAeD4vYXBpL3YxL3ZpZGVvcy8wMWEyYzUwYS1kMDcwLTdmMDktODBlMy01ZTdhMmRkMTdhNmUvdGh1bWJuYWlscwahAGw3MTkwMDAwLmpwZWcZATmBY0dFVFhAuh-VvFU20fvrFQRoqGgQXXFPqJKzAM3eqefnTKeCp4cHIEfZ7Hff-0uX0LdiGYqcA0-JuIzJgXUPAW-z5LHLxw",
     "number_of_comments": 37625
+  },
+  {
+    "id": 146477374,
+    "video_id": 142174797,
+    "uuid": "01a2c774-5660-74e1-855f-a6a313b509ea",
+    "title": "僕はおかしくなってしまったのでしょうか？",
+    "start_time": "2026-12-30T14:57:00+00:00",
+    "url": "https://kick.com/mokoutoaruotoko/videos/01a2c774-5660-74e1-855f-a6a313b509ea",
+    "duration": 3639000,
+    "video_length": "01:00:39",
+    "available": true,
+    "thumbnail": "https://web.kick.com/api/v1/videos/01a2c774-5660-74e1-855f-a6a313b509ea/thumbnails/1819500.jpeg?cwt=0oRDoQEmoQRYGnRodW1ibmFpbC1jYXQtcHJvZHVjdGlvbi0xWImlAWhraWNrLnZvZANna2ljay5ndwYaazUqUxkBOKMBoQBsd2ViLmtpY2suY29tBaEAeD4vYXBpL3YxL3ZpZGVvcy8wMWEyYzc3NC01NjYwLTc0ZTEtODU1Zi1hNmEzMTNiNTA5ZWEvdGh1bWJuYWlscwahAGwxODE5NTAwLmpwZWcZATmBY0dFVFhAB3UpikQK-LlxdC99OX3kYT6xi4oljYO_nCNNPuyIB8i9N6b1cId0c9mZ7_TA8264MBF5r7vatzmoxA-F-gF03A"
   }
 ]

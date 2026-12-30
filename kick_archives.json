@@ -3635,5 +3635,17 @@
     "available": true,
     "thumbnail": "https://web.kick.com/api/v1/channels/56495977/thumbnail.jpeg?height=720",
     "number_of_comments": 75930
+  },
+  {
+    "id": 146421989,
+    "video_id": 142119428,
+    "uuid": "01a2c50a-d070-7f09-80e3-5e7a2dd17a6e",
+    "title": "闘志",
+    "start_time": "2026-12-30T03:42:30+00:00",
+    "url": "https://kick.com/mokoutoaruotoko/videos/01a2c50a-d070-7f09-80e3-5e7a2dd17a6e",
+    "duration": 14380000,
+    "video_length": "03:59:40",
+    "available": true,
+    "thumbnail": "https://web.kick.com/api/v1/channels/56495977/thumbnail.jpeg?height=720"
   }
 ]
